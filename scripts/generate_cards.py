@@ -8,6 +8,15 @@ TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")
 
 
+def api_get(url: str):
+    headers = {"User-Agent": "pastel-profile-generator"}
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
 def fetch_contributions_graphql(username: str, token: str):
     query = """
     query($login: String!) {
@@ -48,13 +57,8 @@ def fetch_contributions_rest_fallback(username: str):
     today = datetime.date.today()
     counts = {(today - datetime.timedelta(days=i)).isoformat(): 0 for i in range(29, -1, -1)}
 
-    req = urllib.request.Request(
-        f"https://api.github.com/users/{username}/events/public?per_page=100",
-        headers={"User-Agent": "pastel-profile-generator"},
-    )
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            events = json.loads(resp.read().decode("utf-8"))
+        events = api_get(f"https://api.github.com/users/{username}/events/public?per_page=100")
         for ev in events:
             day = (ev.get("created_at") or "")[:10]
             if day in counts:
@@ -76,6 +80,39 @@ def get_contribution_days():
         except Exception:
             pass
     return fetch_contributions_rest_fallback(USERNAME)
+
+
+def fetch_profile_summary(username: str):
+    user = api_get(f"https://api.github.com/users/{username}")
+    repos = api_get(f"https://api.github.com/users/{username}/repos?per_page=100")
+    total_stars = sum(r.get("stargazers_count", 0) for r in repos)
+
+    lang_bytes = {}
+    for r in repos:
+        if r.get("fork") or r.get("name", "").lower() == username.lower():
+            continue
+        lang = r.get("language")
+        size = max(r.get("size", 1), 1)
+        if lang:
+            lang_bytes[lang] = lang_bytes.get(lang, 0) + size
+
+    if not lang_bytes:
+        lang_bytes = {"Python": 70, "C++": 30}
+
+    sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:3]
+    total_b = sum(v for _, v in sorted_langs) or 1
+    top_langs = [(k, round(v * 100 / total_b)) for k, v in sorted_langs]
+    # Normalize sum to 100
+    diff = 100 - sum(p for _, p in top_langs)
+    if top_langs:
+        top_langs[0] = (top_langs[0][0], top_langs[0][1] + diff)
+
+    return {
+        "public_repos": user.get("public_repos", len(repos)),
+        "followers": user.get("followers", 0),
+        "stars": total_stars,
+        "top_langs": top_langs,
+    }
 
 
 def build_smooth_path(points):
@@ -123,7 +160,7 @@ def generate_activity_wave_svg(days, total_year):
     recent_sum = sum(counts)
     subtitle = f"Son 24 gün: {recent_sum} katkı • Yıllık: {total_year}"
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <defs>
     <linearGradient id="lavenderWave" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f2b5d4" stop-opacity="0.45" />
@@ -145,7 +182,109 @@ def generate_activity_wave_svg(days, total_year):
   {"".join(dots_svg)}
 </svg>
 """
-    return svg
+
+
+def generate_stats_card_svg(summary, total_year):
+    width, height = 820, 185
+    bar_colors = ["#f2b5d4", "#a8e6cf", "#c7b8ea"]
+    bar_x = 248
+    bar_w = 540
+    cur_x = bar_x
+    bar_segments = []
+    legend_parts = []
+    for idx, (lang, pct) in enumerate(summary["top_langs"]):
+        seg_w = max(8, round(bar_w * pct / 100))
+        if idx == len(summary["top_langs"]) - 1:
+            seg_w = max(8, (bar_x + bar_w) - cur_x)
+        col = bar_colors[idx % len(bar_colors)]
+        bar_segments.append(f'<rect x="{cur_x}" y="148" width="{seg_w}" height="10" fill="{col}" />')
+        legend_parts.append(f"{lang} ({pct}%)")
+        cur_x += seg_w
+
+    legend_text = "  •  ".join(legend_parts)
+    main_lang = summary["top_langs"][0][0] if summary["top_langs"] else "Python"
+    if len(main_lang) > 10:
+        main_lang = main_lang.split()[0]
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b2442" />
+      <stop offset="52%" stop-color="#4c3b6e" />
+      <stop offset="100%" stop-color="#b57ba6" />
+    </linearGradient>
+    <clipPath id="sceneClip">
+      <rect x="20" y="20" width="204" height="145" rx="18" ry="18" />
+    </clipPath>
+    <clipPath id="barClip">
+      <rect x="{bar_x}" y="148" width="{bar_w}" height="10" rx="5" ry="5" />
+    </clipPath>
+  </defs>
+  <style>
+    .hdr {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #f2b5d4; }}
+    .badge {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #a8e6cf; }}
+    .val {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 20px; font-weight: 800; }}
+    .lbl {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 500; fill: #cfc4dc; }}
+    .tag {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: #f7e3af; }}
+    @keyframes tw {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
+    @keyframes fall {{ 0% {{ transform: translate(0, 0); opacity: 0; }} 20% {{ opacity: 0.9; }} 85% {{ opacity: 0.85; }} 100% {{ transform: translate(22px, 85px); opacity: 0; }} }}
+    .s1 {{ animation: tw 2.6s ease-in-out infinite; }}
+    .s2 {{ animation: tw 3.1s ease-in-out infinite; animation-delay: 0.9s; }}
+    .fl {{ animation: fall 5.5s linear infinite; }}
+  </style>
+
+  <rect width="{width}" height="{height}" rx="24" ry="24" fill="#231f33" />
+
+  <!-- Cute Mt. Fuji Sakura Scene -->
+  <g clip-path="url(#sceneClip)">
+    <rect x="20" y="20" width="204" height="145" fill="url(#skyGrad)" />
+    <circle cx="172" cy="48" r="14" fill="#f7e3af" opacity="0.92" />
+    <circle cx="172" cy="48" r="22" fill="#f7e3af" opacity="0.18" />
+    <text x="42" y="46" font-size="12" fill="#f7e3af" class="s1">✦</text>
+    <text x="194" y="64" font-size="11" fill="#f2b5d4" class="s2">★</text>
+    <text x="86" y="34" font-size="12" fill="#f2b5d4" class="fl">✿</text>
+    <polygon points="20,165 88,92 158,165" fill="#191624" opacity="0.65" />
+    <polygon points="94,165 164,102 224,165" fill="#191624" opacity="0.88" />
+    <rect x="20" y="148" width="204" height="18" fill="#191624" />
+    <!-- Mini Sakura Tree -->
+    <rect x="52" y="128" width="6" height="22" fill="#5c4352" />
+    <circle cx="55" cy="120" r="13" fill="#f2b5d4" opacity="0.94" />
+    <circle cx="44" cy="126" r="8" fill="#c7b8ea" opacity="0.9" />
+    <circle cx="66" cy="126" r="8" fill="#f2b5d4" opacity="0.9" />
+    <rect x="118" y="140" width="96" height="18" rx="9" fill="#191624" opacity="0.72" />
+    <text x="166" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sakura</text>
+  </g>
+
+  <!-- Header -->
+  <text x="{bar_x}" y="42" class="hdr">✿ {USERNAME} — GitHub Özeti</text>
+  <rect x="698" y="25" width="90" height="22" rx="11" fill="#2b2640" />
+  <text x="743" y="40" text-anchor="middle" class="badge">Canlı Veri</text>
+
+  <!-- 4 Stat Tiles -->
+  <rect x="248" y="58" width="126" height="62" rx="16" fill="#2b2640" />
+  <text x="311" y="88" text-anchor="middle" class="val" fill="#f2b5d4">{summary["public_repos"]}</text>
+  <text x="311" y="108" text-anchor="middle" class="lbl">Public Repo</text>
+
+  <rect x="386" y="58" width="126" height="62" rx="16" fill="#2b2640" />
+  <text x="449" y="88" text-anchor="middle" class="val" fill="#c7b8ea">{total_year}</text>
+  <text x="449" y="108" text-anchor="middle" class="lbl">Yıllık Katkı</text>
+
+  <rect x="524" y="58" width="126" height="62" rx="16" fill="#2b2640" />
+  <text x="587" y="88" text-anchor="middle" class="val" fill="#a8e6cf">{main_lang}</text>
+  <text x="587" y="108" text-anchor="middle" class="lbl">Ana Dil</text>
+
+  <rect x="662" y="58" width="126" height="62" rx="16" fill="#2b2640" />
+  <text x="725" y="88" text-anchor="middle" class="val" fill="#f7e3af">{summary["followers"]}</text>
+  <text x="725" y="108" text-anchor="middle" class="lbl">Takipçi</text>
+
+  <!-- Language Bar -->
+  <text x="{bar_x}" y="140" class="lbl">{legend_text}</text>
+  <rect x="{bar_x}" y="148" width="{bar_w}" height="10" rx="5" fill="#191624" />
+  <g clip-path="url(#barClip)">
+    {"".join(bar_segments)}
+  </g>
+</svg>
+"""
 
 
 def level_color(count: int, max_c: int) -> str:
@@ -184,7 +323,7 @@ def generate_contribution_bar_svg(days):
             f'fill="{col}" class="dot" style="animation-delay:{delay}" />'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}">
   <style>
     @keyframes crawl {{
       0%, 100% {{ transform: translateY(0px); opacity: 0.78; }}
@@ -196,17 +335,35 @@ def generate_contribution_bar_svg(days):
   {"".join(rects)}
 </svg>
 """
-    return svg
 
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     days, total_year = get_contribution_days()
-    with open(os.path.join(OUT_DIR, "activity-wave.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_activity_wave_svg(days, total_year))
-    with open(os.path.join(OUT_DIR, "contribution-bar.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_contribution_bar_svg(days))
-    print(f"Generated SVGs for {USERNAME}: {len(days)} days, total={total_year}")
+    summary = fetch_profile_summary(USERNAME)
+
+    # Preserve existing GitHub Actions yearly total if running locally without token
+    wave_path = os.path.join(OUT_DIR, "activity-wave.svg")
+    bar_path = os.path.join(OUT_DIR, "contribution-bar.svg")
+    if TOKEN or not os.path.exists(wave_path):
+        with open(wave_path, "w", encoding="utf-8") as f:
+            f.write(generate_activity_wave_svg(days, total_year))
+        with open(bar_path, "w", encoding="utf-8") as f:
+            f.write(generate_contribution_bar_svg(days))
+    else:
+        # Read yearly total from existing wave SVG so local run stays consistent with Actions
+        try:
+            with open(wave_path, "r", encoding="utf-8") as f:
+                txt = f.read()
+            if "Yıllık: " in txt:
+                total_year = int(txt.split("Yıllık: ")[1].split("<")[0].strip())
+        except Exception:
+            pass
+
+    with open(os.path.join(OUT_DIR, "stats-card.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_stats_card_svg(summary, total_year))
+
+    print(f"Generated SVGs for {USERNAME}: repos={summary['public_repos']}, total_year={total_year}")
 
 
 if __name__ == "__main__":

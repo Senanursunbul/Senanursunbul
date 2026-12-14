@@ -46,7 +46,7 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 ### ❀ GitHub İstatistiklerim
 
 <div align="center">
-  <img src="https://pixel-profile.vercel.app/api/github-stats?username=Senanursunbul&theme=fuji&screen_effect=true" alt="Pixel GitHub Stats" />
+  <img src="./assets/stats-card.svg" alt="GitHub Özet Kartı" width="100%" />
 </div>
 
 <br />
