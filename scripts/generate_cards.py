@@ -7,6 +7,135 @@ USERNAME = os.environ.get("GITHUB_USERNAME", "Senanursunbul")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")
 
+THEMES = {
+    "dark": {
+        "card_bg": "#231f33",
+        "card_stroke": None,
+        "tile_bg": "#2b2640",
+        "tile_stroke": None,
+        "sky1": "#2b2442",
+        "sky2": "#4c3b6e",
+        "sky3": "#b57ba6",
+        "sun": "#f7e3af",
+        "sun_halo_op": "0.18",
+        "star1": "#f7e3af",
+        "star2": "#f2b5d4",
+        "mtn1": "#191624",
+        "mtn1_op": "0.65",
+        "mtn2": "#191624",
+        "mtn2_op": "0.88",
+        "mtn_ground": "#191624",
+        "snow_cap": None,
+        "trunk": "#5c4352",
+        "tree1": "#f2b5d4",
+        "tree2": "#c7b8ea",
+        "tag_bg": "#191624",
+        "tag_bg_op": "0.72",
+        "tag_text": "#f7e3af",
+        "hdr": "#f2b5d4",
+        "live_bg": "#2b2640",
+        "live_text": "#a8e6cf",
+        "val_pink": "#f2b5d4",
+        "val_lav": "#c7b8ea",
+        "val_mint": "#a8e6cf",
+        "val_gold": "#f7e3af",
+        "lbl": "#cfc4dc",
+        "bar_track": "#191624",
+        "bar_colors": ["#f2b5d4", "#a8e6cf", "#c7b8ea"],
+        "wave_title": "#c7b8ea",
+        "wave_sub": "#cfc4dc",
+        "wave_axis": "#352f4d",
+        "wave_area1": "#f2b5d4",
+        "wave_area1_op": "0.45",
+        "wave_area2": "#c7b8ea",
+        "wave_area2_op": "0.02",
+        "wave_stroke": "#f2b5d4",
+        "wave_dot_last": "#f2b5d4",
+        "dot_colors": ["#c7b8ea", "#a8e6cf", "#f7e3af", "#f2b5d4"],
+        "garden_bg1": "#231f33",
+        "garden_bg2": "#1b1829",
+        "garden_title": "#f2b5d4",
+        "garden_sub": "#cfc4dc",
+        "garden_lg": "#cfc4dc",
+        "ground_fill": "#2b2640",
+        "ground_line": "#3e365c",
+        "seed": "#4c436b",
+        "stem": "#89d4be",
+        "leaf": "#a8e6cf",
+        "bud_lav": "#c7b8ea",
+        "petal_big": "#f2b5d4",
+        "petal_med": "#f5c2dc",
+        "pollen": "#f7e3af",
+        "ff1": "#f7e3af",
+        "ff2": "#a8e6cf",
+        "pf1": "#f2b5d4",
+        "pf2": "#c7b8ea",
+    },
+    "light": {
+        "card_bg": "#fcf9fe",
+        "card_stroke": "#e8dcf2",
+        "tile_bg": "#ffffff",
+        "tile_stroke": "#ece2f5",
+        "sky1": "#ffe4f1",
+        "sky2": "#ebe2fa",
+        "sky3": "#d6eafc",
+        "sun": "#f5b335",
+        "sun_halo_op": "0.28",
+        "star1": "#d9961e",
+        "star2": "#e067a5",
+        "mtn1": "#8c7cb3",
+        "mtn1_op": "0.62",
+        "mtn2": "#64548a",
+        "mtn2_op": "0.86",
+        "mtn_ground": "#524473",
+        "snow_cap": "#ffffff",
+        "trunk": "#6e5060",
+        "tree1": "#eb74b0",
+        "tree2": "#a884de",
+        "tag_bg": "#ffffff",
+        "tag_bg_op": "0.88",
+        "tag_text": "#4c346e",
+        "hdr": "#b53f7a",
+        "live_bg": "#e6f7f0",
+        "live_text": "#1f7a5b",
+        "val_pink": "#a83870",
+        "val_lav": "#5d3b9c",
+        "val_mint": "#1f7a5b",
+        "val_gold": "#9c6c11",
+        "lbl": "#6a5b80",
+        "bar_track": "#ede5f5",
+        "bar_colors": ["#e372ac", "#4ab893", "#8b66cc"],
+        "wave_title": "#6744a6",
+        "wave_sub": "#6a5b80",
+        "wave_axis": "#e3d7ef",
+        "wave_area1": "#e372ac",
+        "wave_area1_op": "0.30",
+        "wave_area2": "#a884de",
+        "wave_area2_op": "0.03",
+        "wave_stroke": "#d45596",
+        "wave_dot_last": "#d45596",
+        "dot_colors": ["#7c56bd", "#2a9974", "#d6931c", "#d45596"],
+        "garden_bg1": "#fefaff",
+        "garden_bg2": "#f6eefb",
+        "garden_title": "#b53f7a",
+        "garden_sub": "#6a5b80",
+        "garden_lg": "#5f5075",
+        "ground_fill": "#efe3f7",
+        "ground_line": "#dbc9ea",
+        "seed": "#c0afd1",
+        "stem": "#3aa17e",
+        "leaf": "#5bc29e",
+        "bud_lav": "#936fd1",
+        "petal_big": "#e66fa9",
+        "petal_med": "#ed8ab9",
+        "pollen": "#f2b12e",
+        "ff1": "#d9961e",
+        "ff2": "#2e9e79",
+        "pf1": "#e067a5",
+        "pf2": "#936fd1",
+    },
+}
+
 
 def api_get(url: str):
     headers = {"User-Agent": "pastel-profile-generator"}
@@ -104,7 +233,6 @@ def fetch_profile_summary(username: str):
     sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)[:3]
     total_b = sum(v for _, v in sorted_langs) or 1
     top_langs = [(k, round(v * 100 / total_b)) for k, v in sorted_langs]
-    # Normalize sum to 100
     diff = 100 - sum(p for _, p in top_langs)
     if top_langs:
         top_langs[0] = (top_langs[0][0], top_langs[0][1] + diff)
@@ -129,7 +257,8 @@ def build_smooth_path(points):
     return d
 
 
-def generate_activity_wave_svg(days, total_year):
+def generate_activity_wave_svg(days, total_year, theme="dark"):
+    t = THEMES[theme]
     recent = days[-24:]
     counts = [d["contributionCount"] for d in recent]
     max_c = max(counts) if counts else 1
@@ -150,45 +279,48 @@ def generate_activity_wave_svg(days, total_year):
     line_d = build_smooth_path(pts)
     area_d = f"{line_d} L {pts[-1][0]:.1f} {bottom_y + 12:.1f} L {pts[0][0]:.1f} {bottom_y + 12:.1f} Z"
 
-    dot_colors = ["#c7b8ea", "#a8e6cf", "#f7e3af", "#f2b5d4"]
+    dot_colors = t["dot_colors"]
     dots_svg = []
     for i, ((x, y), c) in enumerate(zip(pts, counts)):
         if c > 0 or i == len(pts) - 1:
-            col = "#f2b5d4" if i == len(pts) - 1 else dot_colors[i % len(dot_colors)]
+            col = t["wave_dot_last"] if i == len(pts) - 1 else dot_colors[i % len(dot_colors)]
             r = 5.2 if i == len(pts) - 1 else 4.0
             cls = ' class="glow"' if i == len(pts) - 1 else ""
             dots_svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{col}"{cls} />')
 
     recent_sum = sum(counts)
     subtitle = f"Son 24 gün: {recent_sum} katkı • Yıllık: {total_year}"
+    card_border = f' stroke="{t["card_stroke"]}" stroke-width="1.2"' if t["card_stroke"] else ""
+    rect_xy = 'x="0.6" y="0.6" width="818.8" height="173.8"' if t["card_stroke"] else f'width="{width}" height="{height}"'
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <defs>
     <linearGradient id="lavenderWave" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f2b5d4" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#c7b8ea" stop-opacity="0.02" />
+      <stop offset="0%" stop-color="{t["wave_area1"]}" stop-opacity="{t["wave_area1_op"]}" />
+      <stop offset="100%" stop-color="{t["wave_area2"]}" stop-opacity="{t["wave_area2_op"]}" />
     </linearGradient>
   </defs>
   <style>
-    .t1 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #c7b8ea; }}
-    .t2 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #cfc4dc; }}
+    .t1 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: {t["wave_title"]}; }}
+    .t2 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: {t["wave_sub"]}; }}
     @keyframes pulse {{ 0%, 100% {{ opacity: 0.45; transform: scale(0.9); }} 50% {{ opacity: 1; transform: scale(1.25); }} }}
     .glow {{ animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
   </style>
-  <rect width="{width}" height="{height}" rx="24" ry="24" fill="#231f33" />
+  <rect {rect_xy} rx="24" ry="24" fill="{t["card_bg"]}"{card_border} />
   <text x="28" y="34" class="t1">✦ Katkı Aktivite Dalgası</text>
   <text x="{width - 28}" y="34" text-anchor="end" class="t2">{subtitle}</text>
-  <line x1="{pad_x}" y1="{bottom_y + 12}" x2="{width - pad_x}" y2="{bottom_y + 12}" stroke="#352f4d" stroke-width="1" />
+  <line x1="{pad_x}" y1="{bottom_y + 12}" x2="{width - pad_x}" y2="{bottom_y + 12}" stroke="{t["wave_axis"]}" stroke-width="1" />
   <path d="{area_d}" fill="url(#lavenderWave)" />
-  <path d="{line_d}" fill="none" stroke="#f2b5d4" stroke-width="3.2" stroke-linecap="round" />
+  <path d="{line_d}" fill="none" stroke="{t["wave_stroke"]}" stroke-width="3.2" stroke-linecap="round" />
   {"".join(dots_svg)}
 </svg>
 """
 
 
-def generate_stats_card_svg(summary, total_year):
+def generate_stats_card_svg(summary, total_year, theme="dark"):
+    t = THEMES[theme]
     width, height = 820, 185
-    bar_colors = ["#f2b5d4", "#a8e6cf", "#c7b8ea"]
+    bar_colors = t["bar_colors"]
     bar_x = 248
     bar_w = 540
     cur_x = bar_x
@@ -208,12 +340,21 @@ def generate_stats_card_svg(summary, total_year):
     if len(main_lang) > 10:
         main_lang = main_lang.split()[0]
 
+    card_border = f' stroke="{t["card_stroke"]}" stroke-width="1.2"' if t["card_stroke"] else ""
+    rect_xy = 'x="0.6" y="0.6" width="818.8" height="183.8"' if t["card_stroke"] else f'width="{width}" height="{height}"'
+    tile_border = f' stroke="{t["tile_stroke"]}" stroke-width="1"' if t["tile_stroke"] else ""
+    snow_svg = (
+        f'<polygon points="150,115 164,102 177,115 170,112 164,116 157,112" fill="{t["snow_cap"]}" opacity="0.88" />'
+        if t["snow_cap"]
+        else ""
+    )
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <defs>
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b2442" />
-      <stop offset="52%" stop-color="#4c3b6e" />
-      <stop offset="100%" stop-color="#b57ba6" />
+      <stop offset="0%" stop-color="{t["sky1"]}" />
+      <stop offset="52%" stop-color="{t["sky2"]}" />
+      <stop offset="100%" stop-color="{t["sky3"]}" />
     </linearGradient>
     <clipPath id="sceneClip">
       <rect x="20" y="20" width="204" height="145" rx="18" ry="18" />
@@ -223,11 +364,11 @@ def generate_stats_card_svg(summary, total_year):
     </clipPath>
   </defs>
   <style>
-    .hdr {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #f2b5d4; }}
-    .badge {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #a8e6cf; }}
+    .hdr {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: {t["hdr"]}; }}
+    .badge {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: {t["live_text"]}; }}
     .val {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 20px; font-weight: 800; }}
-    .lbl {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 500; fill: #cfc4dc; }}
-    .tag {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: #f7e3af; }}
+    .lbl {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; font-weight: 500; fill: {t["lbl"]}; }}
+    .tag {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: {t["tag_text"]}; }}
     @keyframes tw {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
     @keyframes fall {{ 0% {{ transform: translate(0, 0); opacity: 0; }} 20% {{ opacity: 0.9; }} 85% {{ opacity: 0.85; }} 100% {{ transform: translate(22px, 85px); opacity: 0; }} }}
     .s1 {{ animation: tw 2.6s ease-in-out infinite; }}
@@ -235,53 +376,54 @@ def generate_stats_card_svg(summary, total_year):
     .fl {{ animation: fall 5.5s linear infinite; }}
   </style>
 
-  <rect width="{width}" height="{height}" rx="24" ry="24" fill="#231f33" />
+  <rect {rect_xy} rx="24" ry="24" fill="{t["card_bg"]}"{card_border} />
 
   <!-- Cute Mt. Fuji Sakura Scene -->
   <g clip-path="url(#sceneClip)">
     <rect x="20" y="20" width="204" height="145" fill="url(#skyGrad)" />
-    <circle cx="172" cy="48" r="14" fill="#f7e3af" opacity="0.92" />
-    <circle cx="172" cy="48" r="22" fill="#f7e3af" opacity="0.18" />
-    <text x="42" y="46" font-size="12" fill="#f7e3af" class="s1">✦</text>
-    <text x="194" y="64" font-size="11" fill="#f2b5d4" class="s2">★</text>
-    <text x="86" y="34" font-size="12" fill="#f2b5d4" class="fl">✿</text>
-    <polygon points="20,165 88,92 158,165" fill="#191624" opacity="0.65" />
-    <polygon points="94,165 164,102 224,165" fill="#191624" opacity="0.88" />
-    <rect x="20" y="148" width="204" height="18" fill="#191624" />
+    <circle cx="172" cy="48" r="14" fill="{t["sun"]}" opacity="0.92" />
+    <circle cx="172" cy="48" r="22" fill="{t["sun"]}" opacity="{t["sun_halo_op"]}" />
+    <text x="42" y="46" font-size="12" fill="{t["star1"]}" class="s1">✦</text>
+    <text x="194" y="64" font-size="11" fill="{t["star2"]}" class="s2">★</text>
+    <text x="86" y="34" font-size="12" fill="{t["star2"]}" class="fl">✿</text>
+    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
+    <polygon points="94,165 164,102 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
+    {snow_svg}
+    <rect x="20" y="148" width="204" height="18" fill="{t["mtn_ground"]}" />
     <!-- Mini Sakura Tree -->
-    <rect x="52" y="128" width="6" height="22" fill="#5c4352" />
-    <circle cx="55" cy="120" r="13" fill="#f2b5d4" opacity="0.94" />
-    <circle cx="44" cy="126" r="8" fill="#c7b8ea" opacity="0.9" />
-    <circle cx="66" cy="126" r="8" fill="#f2b5d4" opacity="0.9" />
-    <rect x="118" y="140" width="96" height="18" rx="9" fill="#191624" opacity="0.72" />
+    <rect x="52" y="128" width="6" height="22" fill="{t["trunk"]}" />
+    <circle cx="55" cy="120" r="13" fill="{t["tree1"]}" opacity="0.94" />
+    <circle cx="44" cy="126" r="8" fill="{t["tree2"]}" opacity="0.9" />
+    <circle cx="66" cy="126" r="8" fill="{t["tree1"]}" opacity="0.9" />
+    <rect x="118" y="140" width="96" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
     <text x="166" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sakura</text>
   </g>
 
   <!-- Header -->
   <text x="{bar_x}" y="42" class="hdr">✿ {USERNAME} — GitHub Özeti</text>
-  <rect x="698" y="25" width="90" height="22" rx="11" fill="#2b2640" />
+  <rect x="698" y="25" width="90" height="22" rx="11" fill="{t["live_bg"]}" />
   <text x="743" y="40" text-anchor="middle" class="badge">Canlı Veri</text>
 
   <!-- 4 Stat Tiles -->
-  <rect x="248" y="58" width="126" height="62" rx="16" fill="#2b2640" />
-  <text x="311" y="88" text-anchor="middle" class="val" fill="#f2b5d4">{summary["public_repos"]}</text>
+  <rect x="248" y="58" width="126" height="62" rx="16" fill="{t["tile_bg"]}"{tile_border} />
+  <text x="311" y="88" text-anchor="middle" class="val" fill="{t["val_pink"]}">{summary["public_repos"]}</text>
   <text x="311" y="108" text-anchor="middle" class="lbl">Public Repo</text>
 
-  <rect x="386" y="58" width="126" height="62" rx="16" fill="#2b2640" />
-  <text x="449" y="88" text-anchor="middle" class="val" fill="#c7b8ea">{total_year}</text>
+  <rect x="386" y="58" width="126" height="62" rx="16" fill="{t["tile_bg"]}"{tile_border} />
+  <text x="449" y="88" text-anchor="middle" class="val" fill="{t["val_lav"]}">{total_year}</text>
   <text x="449" y="108" text-anchor="middle" class="lbl">Yıllık Katkı</text>
 
-  <rect x="524" y="58" width="126" height="62" rx="16" fill="#2b2640" />
-  <text x="587" y="88" text-anchor="middle" class="val" fill="#a8e6cf">{main_lang}</text>
+  <rect x="524" y="58" width="126" height="62" rx="16" fill="{t["tile_bg"]}"{tile_border} />
+  <text x="587" y="88" text-anchor="middle" class="val" fill="{t["val_mint"]}">{main_lang}</text>
   <text x="587" y="108" text-anchor="middle" class="lbl">Ana Dil</text>
 
-  <rect x="662" y="58" width="126" height="62" rx="16" fill="#2b2640" />
-  <text x="725" y="88" text-anchor="middle" class="val" fill="#f7e3af">{summary["followers"]}</text>
+  <rect x="662" y="58" width="126" height="62" rx="16" fill="{t["tile_bg"]}"{tile_border} />
+  <text x="725" y="88" text-anchor="middle" class="val" fill="{t["val_gold"]}">{summary["followers"]}</text>
   <text x="725" y="108" text-anchor="middle" class="lbl">Takipçi</text>
 
   <!-- Language Bar -->
   <text x="{bar_x}" y="140" class="lbl">{legend_text}</text>
-  <rect x="{bar_x}" y="148" width="{bar_w}" height="10" rx="5" fill="#191624" />
+  <rect x="{bar_x}" y="148" width="{bar_w}" height="10" rx="5" fill="{t["bar_track"]}" />
   <g clip-path="url(#barClip)">
     {"".join(bar_segments)}
   </g>
@@ -289,18 +431,18 @@ def generate_stats_card_svg(summary, total_year):
 """
 
 
-def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
+def _soft_flower_svg(x: int, base_y: int, count: int, idx: int, t: dict) -> str:
     delay = f"{idx * 0.17:.2f}s"
     if count <= 0:
-        return f'<circle cx="{x}" cy="{base_y - 3}" r="2.6" fill="#4c436b" opacity="0.85" />'
+        return f'<circle cx="{x}" cy="{base_y - 3}" r="2.6" fill="{t["seed"]}" opacity="0.85" />'
     if count == 1:
         return (
             f'<g class="stem-gentle" style="animation-delay:{delay}">'
             f'<path d="M {x} {base_y} Q {x - 2} {base_y - 12} {x} {base_y - 22}" '
-            f'stroke="#89d4be" stroke-width="2.2" fill="none" stroke-linecap="round" />'
-            f'<ellipse cx="{x - 5}" cy="{base_y - 18}" rx="5" ry="2.6" fill="#a8e6cf" '
+            f'stroke="{t["stem"]}" stroke-width="2.2" fill="none" stroke-linecap="round" />'
+            f'<ellipse cx="{x - 5}" cy="{base_y - 18}" rx="5" ry="2.6" fill="{t["leaf"]}" '
             f'transform="rotate(-28 {x - 5} {base_y - 18})" />'
-            f'<ellipse cx="{x + 5}" cy="{base_y - 20}" rx="4.5" ry="2.4" fill="#a8e6cf" '
+            f'<ellipse cx="{x + 5}" cy="{base_y - 20}" rx="4.5" ry="2.4" fill="{t["leaf"]}" '
             f'transform="rotate(28 {x + 5} {base_y - 20})" />'
             f"</g>"
         )
@@ -310,38 +452,39 @@ def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
         return (
             f'<g class="stem-sway" style="animation-delay:{delay}">'
             f'<path d="M {x} {base_y} Q {x + 3} {base_y - h // 2} {x} {ty}" '
-            f'stroke="#89d4be" stroke-width="2.4" fill="none" stroke-linecap="round" />'
-            f'<ellipse cx="{x - 6}" cy="{base_y - 16}" rx="6" ry="2.8" fill="#a8e6cf" '
+            f'stroke="{t["stem"]}" stroke-width="2.4" fill="none" stroke-linecap="round" />'
+            f'<ellipse cx="{x - 6}" cy="{base_y - 16}" rx="6" ry="2.8" fill="{t["leaf"]}" '
             f'transform="rotate(-30 {x - 6} {base_y - 16})" />'
-            f'<circle cx="{x - 4}" cy="{ty + 1}" r="4.8" fill="#c7b8ea" />'
-            f'<circle cx="{x + 4}" cy="{ty + 1}" r="4.8" fill="#c7b8ea" />'
-            f'<circle cx="{x}" cy="{ty - 4}" r="5.2" fill="#f2b5d4" />'
-            f'<circle cx="{x}" cy="{ty}" r="2.6" fill="#f7e3af" />'
+            f'<circle cx="{x - 4}" cy="{ty + 1}" r="4.8" fill="{t["bud_lav"]}" />'
+            f'<circle cx="{x + 4}" cy="{ty + 1}" r="4.8" fill="{t["bud_lav"]}" />'
+            f'<circle cx="{x}" cy="{ty - 4}" r="5.2" fill="{t["petal_big"]}" />'
+            f'<circle cx="{x}" cy="{ty}" r="2.6" fill="{t["pollen"]}" />'
             f"</g>"
         )
     h = 72 if count >= 5 else 56
     ty = base_y - h
-    col = "#f2b5d4" if count >= 5 else "#f5c2dc"
+    col = t["petal_big"] if count >= 5 else t["petal_med"]
     r = 6.2 if count >= 5 else 5.4
     return (
         f'<g class="stem-sway" style="animation-delay:{delay}">'
         f'<path d="M {x} {base_y} Q {x - 4} {base_y - h * 0.5:.1f} {x} {ty}" '
-        f'stroke="#89d4be" stroke-width="2.6" fill="none" stroke-linecap="round" />'
-        f'<ellipse cx="{x - 7}" cy="{base_y - 22}" rx="7" ry="3.2" fill="#a8e6cf" '
+        f'stroke="{t["stem"]}" stroke-width="2.6" fill="none" stroke-linecap="round" />'
+        f'<ellipse cx="{x - 7}" cy="{base_y - 22}" rx="7" ry="3.2" fill="{t["leaf"]}" '
         f'transform="rotate(-32 {x - 7} {base_y - 22})" />'
-        f'<ellipse cx="{x + 7}" cy="{base_y - 34}" rx="6.5" ry="3" fill="#a8e6cf" '
+        f'<ellipse cx="{x + 7}" cy="{base_y - 34}" rx="6.5" ry="3" fill="{t["leaf"]}" '
         f'transform="rotate(30 {x + 7} {base_y - 34})" />'
         f'<circle cx="{x}" cy="{ty - r:.1f}" r="{r}" fill="{col}" />'
         f'<circle cx="{x + r * 0.95:.1f}" cy="{ty - r * 0.3:.1f}" r="{r}" fill="{col}" />'
         f'<circle cx="{x + r * 0.58:.1f}" cy="{ty + r * 0.8:.1f}" r="{r}" fill="{col}" />'
         f'<circle cx="{x - r * 0.58:.1f}" cy="{ty + r * 0.8:.1f}" r="{r}" fill="{col}" />'
         f'<circle cx="{x - r * 0.95:.1f}" cy="{ty - r * 0.3:.1f}" r="{r}" fill="{col}" />'
-        f'<circle cx="{x}" cy="{ty}" r="{r * 0.55:.1f}" fill="#f7e3af" />'
+        f'<circle cx="{x}" cy="{ty}" r="{r * 0.55:.1f}" fill="{t["pollen"]}" />'
         f"</g>"
     )
 
 
-def generate_contribution_bar_svg(days):
+def generate_contribution_bar_svg(days, theme="dark"):
+    t = THEMES[theme]
     recent = days[-24:]
     counts = [d["contributionCount"] for d in recent]
     w, h, base_y = 820, 215, 172
@@ -351,22 +494,29 @@ def generate_contribution_bar_svg(days):
     plants = []
     for i, c in enumerate(counts):
         x = round(pad_x + i * step)
-        plants.append(_soft_flower_svg(x, base_y, c, i))
+        plants.append(_soft_flower_svg(x, base_y, c, i, t))
+
+    border_rect = (
+        f'  <rect x="0.6" y="0.6" width="{w - 1.2:.1f}" height="{h - 1.2:.1f}" rx="23.5" ry="23.5" '
+        f'fill="none" stroke="{t["card_stroke"]}" stroke-width="1.2" />\n'
+        if t["card_stroke"]
+        else ""
+    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
   <defs>
     <linearGradient id="gardenBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#231f33" />
-      <stop offset="100%" stop-color="#1b1829" />
+      <stop offset="0%" stop-color="{t["garden_bg1"]}" />
+      <stop offset="100%" stop-color="{t["garden_bg2"]}" />
     </linearGradient>
     <clipPath id="gardenClip">
       <rect width="{w}" height="{h}" rx="24" ry="24" />
     </clipPath>
   </defs>
   <style>
-    .t1 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #f2b5d4; }}
-    .t2 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; fill: #cfc4dc; }}
-    .lg {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; fill: #cfc4dc; }}
+    .t1 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: {t["garden_title"]}; }}
+    .t2 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; fill: {t["garden_sub"]}; }}
+    .lg {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; fill: {t["garden_lg"]}; }}
     @keyframes sway {{ 0%, 100% {{ transform: rotate(-4deg); }} 50% {{ transform: rotate(4.5deg); }} }}
     @keyframes swayGentle {{ 0%, 100% {{ transform: rotate(-2.5deg); }} 50% {{ transform: rotate(3deg); }} }}
     @keyframes firefly {{ 0%, 100% {{ opacity: 0.2; transform: translate(0, 0) scale(0.8); }} 50% {{ opacity: 1; transform: translate(6px, -8px) scale(1.25); }} }}
@@ -380,26 +530,26 @@ def generate_contribution_bar_svg(days):
     <rect width="{w}" height="{h}" fill="url(#gardenBg)" />
     <text x="28" y="34" class="t1">✿ Sakura Katkı Bahçem</text>
     <text x="{w - 28}" y="34" text-anchor="end" class="t2">Her çiçek gerçek commit sayına göre büyür (Son 24 Gün)</text>
-    <circle cx="150" cy="64" r="2.2" fill="#f7e3af" class="ff" />
-    <circle cx="410" cy="52" r="2.5" fill="#a8e6cf" class="ff" style="animation-delay:1.1s" />
-    <circle cx="650" cy="68" r="2.2" fill="#f7e3af" class="ff" style="animation-delay:0.6s" />
-    <text x="230" y="55" font-size="12" fill="#f2b5d4" class="pf">✿</text>
-    <text x="540" y="48" font-size="11" fill="#c7b8ea" class="pf" style="animation-delay:2.6s">❀</text>
-    <path d="M 0 {base_y} Q 205 {base_y - 8} 410 {base_y} T {w} {base_y} L {w} {h} L 0 {h} Z" fill="#2b2640" />
-    <line x1="22" y1="{base_y}" x2="{w - 22}" y2="{base_y}" stroke="#3e365c" stroke-width="1.5" stroke-linecap="round" />
+    <circle cx="150" cy="64" r="2.2" fill="{t["ff1"]}" class="ff" />
+    <circle cx="410" cy="52" r="2.5" fill="{t["ff2"]}" class="ff" style="animation-delay:1.1s" />
+    <circle cx="650" cy="68" r="2.2" fill="{t["ff1"]}" class="ff" style="animation-delay:0.6s" />
+    <text x="230" y="55" font-size="12" fill="{t["pf1"]}" class="pf">✿</text>
+    <text x="540" y="48" font-size="11" fill="{t["pf2"]}" class="pf" style="animation-delay:2.6s">❀</text>
+    <path d="M 0 {base_y} Q 205 {base_y - 8} 410 {base_y} T {w} {base_y} L {w} {h} L 0 {h} Z" fill="{t["ground_fill"]}" />
+    <line x1="22" y1="{base_y}" x2="{w - 22}" y2="{base_y}" stroke="{t["ground_line"]}" stroke-width="1.5" stroke-linecap="round" />
     {"".join(plants)}
     <g class="lg">
-      <circle cx="36" cy="196" r="3" fill="#4c436b" />
+      <circle cx="36" cy="196" r="3" fill="{t["seed"]}" />
       <text x="45" y="200">0 katkı</text>
-      <circle cx="110" cy="196" r="3.5" fill="#a8e6cf" />
+      <circle cx="110" cy="196" r="3.5" fill="{t["leaf"]}" />
       <text x="119" y="200">Az (filiz)</text>
-      <circle cx="195" cy="196" r="4" fill="#c7b8ea" />
+      <circle cx="195" cy="196" r="4" fill="{t["bud_lav"]}" />
       <text x="204" y="200">Orta (tomurcuk)</text>
-      <circle cx="312" cy="196" r="4.5" fill="#f2b5d4" />
+      <circle cx="312" cy="196" r="4.5" fill="{t["petal_big"]}" />
       <text x="322" y="200">Çok (açmış sakura ✿)</text>
     </g>
   </g>
-</svg>
+{border_rect}</svg>
 """
 
 
@@ -408,12 +558,16 @@ def main():
     days, total_year = get_contribution_days()
     summary = fetch_profile_summary(USERNAME)
 
-    # Preserve existing GitHub Actions yearly wave if running locally without token
     wave_path = os.path.join(OUT_DIR, "activity-wave.svg")
+    wave_light_path = os.path.join(OUT_DIR, "activity-wave-light.svg")
     bar_path = os.path.join(OUT_DIR, "contribution-bar.svg")
+    bar_light_path = os.path.join(OUT_DIR, "contribution-bar-light.svg")
+
     if TOKEN or not os.path.exists(wave_path):
         with open(wave_path, "w", encoding="utf-8") as f:
-            f.write(generate_activity_wave_svg(days, total_year))
+            f.write(generate_activity_wave_svg(days, total_year, theme="dark"))
+        with open(wave_light_path, "w", encoding="utf-8") as f:
+            f.write(generate_activity_wave_svg(days, total_year, theme="light"))
     else:
         try:
             with open(wave_path, "r", encoding="utf-8") as f:
@@ -424,12 +578,16 @@ def main():
             pass
 
     with open(bar_path, "w", encoding="utf-8") as f:
-        f.write(generate_contribution_bar_svg(days))
+        f.write(generate_contribution_bar_svg(days, theme="dark"))
+    with open(bar_light_path, "w", encoding="utf-8") as f:
+        f.write(generate_contribution_bar_svg(days, theme="light"))
 
     with open(os.path.join(OUT_DIR, "stats-card.svg"), "w", encoding="utf-8") as f:
-        f.write(generate_stats_card_svg(summary, total_year))
+        f.write(generate_stats_card_svg(summary, total_year, theme="dark"))
+    with open(os.path.join(OUT_DIR, "stats-card-light.svg"), "w", encoding="utf-8") as f:
+        f.write(generate_stats_card_svg(summary, total_year, theme="light"))
 
-    print(f"Generated SVGs for {USERNAME}: repos={summary['public_repos']}, total_year={total_year}")
+    print(f"Generated dark & light SVGs for {USERNAME}: repos={summary['public_repos']}, total_year={total_year}")
 
 
 if __name__ == "__main__":

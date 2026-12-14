@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe6f2" />
+      <stop offset="52%" stop-color="#ede4fc" />
+      <stop offset="100%" stop-color="#d8f3ea" />
+    </linearGradient>
+    <clipPath id="roundClip">
+      <rect width="900" height="220" rx="26" ry="26" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .title {
+      font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      fill: #382252;
+    }
+    .sub {
+      font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      fill: #5a4378;
+      opacity: 0.92;
+    }
+    @keyframes drift1 {
+      0% { transform: translate(0px, -15px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.92; }
+      85% { opacity: 0.85; }
+      100% { transform: translate(55px, 210px) rotate(210deg); opacity: 0; }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0px, -15px) rotate(10deg); opacity: 0; }
+      15% { opacity: 0.88; }
+      85% { opacity: 0.8; }
+      100% { transform: translate(-45px, 205px) rotate(-180deg); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .p1 { animation: drift1 6.5s linear infinite; }
+    .p2 { animation: drift2 7.8s linear infinite; animation-delay: 1.4s; }
+    .p3 { animation: drift1 7.2s linear infinite; animation-delay: 2.8s; }
+    .p4 { animation: drift2 6.8s linear infinite; animation-delay: 0.7s; }
+    .p5 { animation: drift1 8.1s linear infinite; animation-delay: 3.9s; }
+    .s1 { animation: twinkle 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .s2 { animation: twinkle 3.2s ease-in-out infinite; animation-delay: 1.1s; transform-box: fill-box; transform-origin: center; }
+    .s3 { animation: twinkle 2.5s ease-in-out infinite; animation-delay: 0.5s; transform-box: fill-box; transform-origin: center; }
+  </style>
+
+  <g clip-path="url(#roundClip)">
+    <rect width="900" height="220" fill="url(#bgGrad)" />
+
+    <circle cx="140" cy="60" r="95" fill="#c7b8ea" opacity="0.28" />
+    <circle cx="770" cy="150" r="120" fill="#f2a2cb" opacity="0.26" />
+
+    <text x="155" y="55" font-size="16" fill="#d9961e" class="s1">✦</text>
+    <text x="735" y="64" font-size="15" fill="#2e9e79" class="s2">✦</text>
+    <text x="95" y="145" font-size="14" fill="#8763c7" class="s3">★</text>
+    <text x="805" y="135" font-size="13" fill="#d9961e" class="s1">★</text>
+
+    <text x="110" y="10" font-size="20" fill="#e067a5" class="p1">✿</text>
+    <text x="275" y="8" font-size="17" fill="#9a72d4" class="p2">❀</text>
+    <text x="615" y="10" font-size="20" fill="#e067a5" class="p3">✿</text>
+    <text x="765" y="8" font-size="18" fill="#d9961e" class="p4">❀</text>
+    <text x="450" y="6" font-size="16" fill="#3da884" class="p5">✿</text>
+
+    <text x="450" y="104" text-anchor="middle" class="title">✿ Sena Nur Sünbül ✿</text>
+    <text x="450" y="140" text-anchor="middle" class="sub">Görüntü İşleme • Derin Öğrenme • Otonom Sistemler</text>
+
+    <path d="M0,188 C220,222 420,164 640,196 C780,215 850,185 900,192 L900,220 L0,220 Z" fill="#ffffff" opacity="0.62" />
+  </g>
+  <rect x="0.6" y="0.6" width="898.8" height="218.8" rx="25.5" ry="25.5" fill="none" stroke="#e8dcf2" stroke-width="1.2" />
+</svg>

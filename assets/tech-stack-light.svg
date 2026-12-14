@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%">
+  <style>
+    .cat { font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 700; }
+    .pill { font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 12px; font-weight: 600; }
+    @keyframes tw { 0%, 100% { opacity: 0.3; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.2); } }
+    .star { animation: tw 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+
+  <rect x="0.6" y="0.6" width="818.8" height="218.8" rx="24" ry="24" fill="#fcf9fe" stroke="#e8dcf2" stroke-width="1.2" />
+
+  <text x="782" y="34" font-size="13" fill="#d9961e" class="star">✦</text>
+  <text x="758" y="50" font-size="11" fill="#d95b9a" class="star" style="animation-delay:1s">✿</text>
+
+  <!-- Row 1: Yapay Zeka & Görüntü İşleme -->
+  <text x="30" y="44" class="cat" fill="#b53f7a">✿ Yapay Zeka &amp; Görüntü İşleme</text>
+  <g>
+    <rect x="30" y="56" width="88" height="28" rx="14" fill="#ffffff" stroke="#a83870" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="44" cy="70" r="3.5" fill="#a83870" />
+    <text x="54" y="74" class="pill" fill="#a83870">PyTorch</text>
+  </g>
+  <g>
+    <rect x="127" y="56" width="86" height="28" rx="14" fill="#ffffff" stroke="#5d3b9c" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="141" cy="70" r="3.5" fill="#5d3b9c" />
+    <text x="151" y="74" class="pill" fill="#5d3b9c">OpenCV</text>
+  </g>
+  <g>
+    <rect x="222" y="56" width="70" height="28" rx="14" fill="#ffffff" stroke="#1f7a5b" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="236" cy="70" r="3.5" fill="#1f7a5b" />
+    <text x="246" y="74" class="pill" fill="#1f7a5b">YOLO</text>
+  </g>
+  <g>
+    <rect x="301" y="56" width="116" height="28" rx="14" fill="#ffffff" stroke="#9c6c11" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="315" cy="70" r="3.5" fill="#9c6c11" />
+    <text x="325" y="74" class="pill" fill="#9c6c11">Scikit-learn</text>
+  </g>
+  <g>
+    <rect x="426" y="56" width="82" height="28" rx="14" fill="#ffffff" stroke="#a83870" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="440" cy="70" r="3.5" fill="#a83870" />
+    <text x="450" y="74" class="pill" fill="#a83870">NumPy</text>
+  </g>
+  <g>
+    <rect x="517" y="56" width="82" height="28" rx="14" fill="#ffffff" stroke="#5d3b9c" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="531" cy="70" r="3.5" fill="#5d3b9c" />
+    <text x="541" y="74" class="pill" fill="#5d3b9c">Pandas</text>
+  </g>
+
+  <!-- Row 2: Otonom Sistemler & Robotik -->
+  <text x="30" y="104" class="cat" fill="#238262">❀ Otonom Sistemler &amp; Robotik</text>
+  <g>
+    <rect x="30" y="116" width="76" height="28" rx="14" fill="#ffffff" stroke="#1f7a5b" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="44" cy="130" r="3.5" fill="#1f7a5b" />
+    <text x="54" y="134" class="pill" fill="#1f7a5b">ROS 2</text>
+  </g>
+  <g>
+    <rect x="115" y="116" width="74" height="28" rx="14" fill="#ffffff" stroke="#5d3b9c" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="129" cy="130" r="3.5" fill="#5d3b9c" />
+    <text x="139" y="134" class="pill" fill="#5d3b9c">Linux</text>
+  </g>
+
+  <!-- Row 3: Diller & Araçlar -->
+  <text x="30" y="164" class="cat" fill="#6744a6">✦ Diller &amp; Araçlar</text>
+  <g>
+    <rect x="30" y="176" width="82" height="28" rx="14" fill="#ffffff" stroke="#a83870" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="44" cy="190" r="3.5" fill="#a83870" />
+    <text x="54" y="194" class="pill" fill="#a83870">Python</text>
+  </g>
+  <g>
+    <rect x="121" y="176" width="66" height="28" rx="14" fill="#ffffff" stroke="#5d3b9c" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="135" cy="190" r="3.5" fill="#5d3b9c" />
+    <text x="145" y="194" class="pill" fill="#5d3b9c">C++</text>
+  </g>
+  <g>
+    <rect x="196" y="176" width="68" height="28" rx="14" fill="#ffffff" stroke="#9c6c11" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="210" cy="190" r="3.5" fill="#9c6c11" />
+    <text x="220" y="194" class="pill" fill="#9c6c11">Java</text>
+  </g>
+  <g>
+    <rect x="273" y="176" width="60" height="28" rx="14" fill="#ffffff" stroke="#1f7a5b" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="287" cy="190" r="3.5" fill="#1f7a5b" />
+    <text x="297" y="194" class="pill" fill="#1f7a5b">Git</text>
+  </g>
+  <g>
+    <rect x="342" y="176" width="90" height="28" rx="14" fill="#ffffff" stroke="#a83870" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="356" cy="190" r="3.5" fill="#a83870" />
+    <text x="366" y="194" class="pill" fill="#a83870">VS Code</text>
+  </g>
+  <g>
+    <rect x="441" y="176" width="84" height="28" rx="14" fill="#ffffff" stroke="#5d3b9c" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="455" cy="190" r="3.5" fill="#5d3b9c" />
+    <text x="465" y="194" class="pill" fill="#5d3b9c">Jupyter</text>
+  </g>
+</svg>

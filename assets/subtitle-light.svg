@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 48" width="100%">
+  <style>
+    .line {
+      font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      fill: #a84478;
+      opacity: 0;
+    }
+    @keyframes slideCycle {
+      0% { opacity: 0; transform: translateY(16px); }
+      6% { opacity: 1; transform: translateY(0px); }
+      27% { opacity: 1; transform: translateY(0px); }
+      33% { opacity: 0; transform: translateY(-16px); }
+      100% { opacity: 0; transform: translateY(-16px); }
+    }
+    .l1 { animation: slideCycle 10.5s ease-in-out infinite; animation-delay: 0s; }
+    .l2 { animation: slideCycle 10.5s ease-in-out infinite; animation-delay: 3.5s; }
+    .l3 { animation: slideCycle 10.5s ease-in-out infinite; animation-delay: 7s; }
+  </style>
+
+  <text x="410" y="30" text-anchor="middle" class="line l1">Konya Teknik Üniversitesi • Yapay Zeka ve Makine Öğrenmesi 3. Sınıf</text>
+  <text x="410" y="30" text-anchor="middle" class="line l2">RACLAB Impetus (Robotaksi) • Mergen AI</text>
+  <text x="410" y="30" text-anchor="middle" class="line l3">Computer Vision • Deep Learning • Autonomous Systems</text>
+</svg>
