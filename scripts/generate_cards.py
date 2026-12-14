@@ -293,7 +293,7 @@ def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
     delay = f"{idx * 0.17:.2f}s"
     if count <= 0:
         return f'<circle cx="{x}" cy="{base_y - 3}" r="2.6" fill="#4c436b" opacity="0.85" />'
-    if count <= 2:
+    if count == 1:
         return (
             f'<g class="stem-gentle" style="animation-delay:{delay}">'
             f'<path d="M {x} {base_y} Q {x - 2} {base_y - 12} {x} {base_y - 22}" '
@@ -304,7 +304,7 @@ def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
             f'transform="rotate(28 {x + 5} {base_y - 20})" />'
             f"</g>"
         )
-    if count <= 4:
+    if count == 2:
         h = 38
         ty = base_y - h
         return (
@@ -319,10 +319,10 @@ def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
             f'<circle cx="{x}" cy="{ty}" r="2.6" fill="#f7e3af" />'
             f"</g>"
         )
-    h = 72 if count >= 8 else 56
+    h = 72 if count >= 5 else 56
     ty = base_y - h
-    col = "#f2b5d4" if count >= 8 else "#f5c2dc"
-    r = 6.2 if count >= 8 else 5.4
+    col = "#f2b5d4" if count >= 5 else "#f5c2dc"
+    r = 6.2 if count >= 5 else 5.4
     return (
         f'<g class="stem-sway" style="animation-delay:{delay}">'
         f'<path d="M {x} {base_y} Q {x - 4} {base_y - h * 0.5:.1f} {x} {ty}" '

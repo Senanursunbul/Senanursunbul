@@ -52,5 +52,5 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 ### ✿ Sakura Katkı Bahçem
 
 <div align="center">
-  <img src="./assets/contribution-bar.svg?v=2" alt="Sakura Katkı Bahçem" width="100%" />
+  <img src="./assets/contribution-bar.svg?v=3" alt="Sakura Katkı Bahçem" width="100%" />
 </div>
