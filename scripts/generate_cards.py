@@ -289,52 +289,116 @@ def generate_stats_card_svg(summary, total_year):
 """
 
 
-def level_color(count: int, max_c: int) -> str:
-    palette = ["#2c2740", "#554378", "#8f6aa8", "#c7b8ea", "#f2b5d4"]
+def _soft_flower_svg(x: int, base_y: int, count: int, idx: int) -> str:
+    delay = f"{idx * 0.17:.2f}s"
     if count <= 0:
-        return palette[0]
-    ratio = count / max(max_c, 1)
-    if ratio <= 0.25:
-        return palette[1]
-    if ratio <= 0.5:
-        return palette[2]
-    if ratio <= 0.75:
-        return palette[3]
-    return palette[4]
+        return f'<circle cx="{x}" cy="{base_y - 3}" r="2.6" fill="#4c436b" opacity="0.85" />'
+    if count <= 2:
+        return (
+            f'<g class="stem-gentle" style="animation-delay:{delay}">'
+            f'<path d="M {x} {base_y} Q {x - 2} {base_y - 12} {x} {base_y - 22}" '
+            f'stroke="#89d4be" stroke-width="2.2" fill="none" stroke-linecap="round" />'
+            f'<ellipse cx="{x - 5}" cy="{base_y - 18}" rx="5" ry="2.6" fill="#a8e6cf" '
+            f'transform="rotate(-28 {x - 5} {base_y - 18})" />'
+            f'<ellipse cx="{x + 5}" cy="{base_y - 20}" rx="4.5" ry="2.4" fill="#a8e6cf" '
+            f'transform="rotate(28 {x + 5} {base_y - 20})" />'
+            f"</g>"
+        )
+    if count <= 4:
+        h = 38
+        ty = base_y - h
+        return (
+            f'<g class="stem-sway" style="animation-delay:{delay}">'
+            f'<path d="M {x} {base_y} Q {x + 3} {base_y - h // 2} {x} {ty}" '
+            f'stroke="#89d4be" stroke-width="2.4" fill="none" stroke-linecap="round" />'
+            f'<ellipse cx="{x - 6}" cy="{base_y - 16}" rx="6" ry="2.8" fill="#a8e6cf" '
+            f'transform="rotate(-30 {x - 6} {base_y - 16})" />'
+            f'<circle cx="{x - 4}" cy="{ty + 1}" r="4.8" fill="#c7b8ea" />'
+            f'<circle cx="{x + 4}" cy="{ty + 1}" r="4.8" fill="#c7b8ea" />'
+            f'<circle cx="{x}" cy="{ty - 4}" r="5.2" fill="#f2b5d4" />'
+            f'<circle cx="{x}" cy="{ty}" r="2.6" fill="#f7e3af" />'
+            f"</g>"
+        )
+    h = 72 if count >= 8 else 56
+    ty = base_y - h
+    col = "#f2b5d4" if count >= 8 else "#f5c2dc"
+    r = 6.2 if count >= 8 else 5.4
+    return (
+        f'<g class="stem-sway" style="animation-delay:{delay}">'
+        f'<path d="M {x} {base_y} Q {x - 4} {base_y - h * 0.5:.1f} {x} {ty}" '
+        f'stroke="#89d4be" stroke-width="2.6" fill="none" stroke-linecap="round" />'
+        f'<ellipse cx="{x - 7}" cy="{base_y - 22}" rx="7" ry="3.2" fill="#a8e6cf" '
+        f'transform="rotate(-32 {x - 7} {base_y - 22})" />'
+        f'<ellipse cx="{x + 7}" cy="{base_y - 34}" rx="6.5" ry="3" fill="#a8e6cf" '
+        f'transform="rotate(30 {x + 7} {base_y - 34})" />'
+        f'<circle cx="{x}" cy="{ty - r:.1f}" r="{r}" fill="{col}" />'
+        f'<circle cx="{x + r * 0.95:.1f}" cy="{ty - r * 0.3:.1f}" r="{r}" fill="{col}" />'
+        f'<circle cx="{x + r * 0.58:.1f}" cy="{ty + r * 0.8:.1f}" r="{r}" fill="{col}" />'
+        f'<circle cx="{x - r * 0.58:.1f}" cy="{ty + r * 0.8:.1f}" r="{r}" fill="{col}" />'
+        f'<circle cx="{x - r * 0.95:.1f}" cy="{ty - r * 0.3:.1f}" r="{r}" fill="{col}" />'
+        f'<circle cx="{x}" cy="{ty}" r="{r * 0.55:.1f}" fill="#f7e3af" />'
+        f"</g>"
+    )
 
 
 def generate_contribution_bar_svg(days):
     recent = days[-24:]
     counts = [d["contributionCount"] for d in recent]
-    max_c = max(counts) if counts else 1
+    w, h, base_y = 820, 215, 172
+    pad_x = 42
+    step = (w - pad_x * 2) / max(len(counts) - 1, 1)
 
-    box_size = 18
-    gap = 8
-    pad_x = 24
-    total_boxes = len(recent)
-    width = pad_x * 2 + total_boxes * box_size + (total_boxes - 1) * gap
-    height = 66
-
-    rects = []
+    plants = []
     for i, c in enumerate(counts):
-        x = pad_x + i * (box_size + gap)
-        col = level_color(c, max_c)
-        delay = f"{i * 0.09:.2f}s"
-        rects.append(
-            f'<rect x="{x}" y="24" width="{box_size}" height="{box_size}" rx="6" ry="6" '
-            f'fill="{col}" class="dot" style="animation-delay:{delay}" />'
-        )
+        x = round(pad_x + i * step)
+        plants.append(_soft_flower_svg(x, base_y, c, i))
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%">
+  <defs>
+    <linearGradient id="gardenBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#231f33" />
+      <stop offset="100%" stop-color="#1b1829" />
+    </linearGradient>
+    <clipPath id="gardenClip">
+      <rect width="{w}" height="{h}" rx="24" ry="24" />
+    </clipPath>
+  </defs>
   <style>
-    @keyframes crawl {{
-      0%, 100% {{ transform: translateY(0px); opacity: 0.78; }}
-      50% {{ transform: translateY(-3px); opacity: 1; }}
-    }}
-    .dot {{ animation: crawl 2.2s ease-in-out infinite; }}
+    .t1 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #f2b5d4; }}
+    .t2 {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11.5px; font-weight: 500; fill: #cfc4dc; }}
+    .lg {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 11px; fill: #cfc4dc; }}
+    @keyframes sway {{ 0%, 100% {{ transform: rotate(-4deg); }} 50% {{ transform: rotate(4.5deg); }} }}
+    @keyframes swayGentle {{ 0%, 100% {{ transform: rotate(-2.5deg); }} 50% {{ transform: rotate(3deg); }} }}
+    @keyframes firefly {{ 0%, 100% {{ opacity: 0.2; transform: translate(0, 0) scale(0.8); }} 50% {{ opacity: 1; transform: translate(6px, -8px) scale(1.25); }} }}
+    @keyframes petalFloat {{ 0% {{ transform: translate(0, 0) rotate(0deg); opacity: 0; }} 18% {{ opacity: 0.9; }} 85% {{ opacity: 0.8; }} 100% {{ transform: translate(48px, 65px) rotate(180deg); opacity: 0; }} }}
+    .stem-sway {{ animation: sway 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }}
+    .stem-gentle {{ animation: swayGentle 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }}
+    .ff {{ animation: firefly 3.2s ease-in-out infinite; }}
+    .pf {{ animation: petalFloat 6.2s linear infinite; }}
   </style>
-  <rect width="{width}" height="{height}" rx="20" ry="20" fill="#231f33" />
-  {"".join(rects)}
+  <g clip-path="url(#gardenClip)">
+    <rect width="{w}" height="{h}" fill="url(#gardenBg)" />
+    <text x="28" y="34" class="t1">✿ Sakura Katkı Bahçem</text>
+    <text x="{w - 28}" y="34" text-anchor="end" class="t2">Her çiçek gerçek commit sayına göre büyür (Son 24 Gün)</text>
+    <circle cx="150" cy="64" r="2.2" fill="#f7e3af" class="ff" />
+    <circle cx="410" cy="52" r="2.5" fill="#a8e6cf" class="ff" style="animation-delay:1.1s" />
+    <circle cx="650" cy="68" r="2.2" fill="#f7e3af" class="ff" style="animation-delay:0.6s" />
+    <text x="230" y="55" font-size="12" fill="#f2b5d4" class="pf">✿</text>
+    <text x="540" y="48" font-size="11" fill="#c7b8ea" class="pf" style="animation-delay:2.6s">❀</text>
+    <path d="M 0 {base_y} Q 205 {base_y - 8} 410 {base_y} T {w} {base_y} L {w} {h} L 0 {h} Z" fill="#2b2640" />
+    <line x1="22" y1="{base_y}" x2="{w - 22}" y2="{base_y}" stroke="#3e365c" stroke-width="1.5" stroke-linecap="round" />
+    {"".join(plants)}
+    <g class="lg">
+      <circle cx="36" cy="196" r="3" fill="#4c436b" />
+      <text x="45" y="200">0 katkı</text>
+      <circle cx="110" cy="196" r="3.5" fill="#a8e6cf" />
+      <text x="119" y="200">Az (filiz)</text>
+      <circle cx="195" cy="196" r="4" fill="#c7b8ea" />
+      <text x="204" y="200">Orta (tomurcuk)</text>
+      <circle cx="312" cy="196" r="4.5" fill="#f2b5d4" />
+      <text x="322" y="200">Çok (açmış sakura ✿)</text>
+    </g>
+  </g>
 </svg>
 """
 
@@ -344,16 +408,13 @@ def main():
     days, total_year = get_contribution_days()
     summary = fetch_profile_summary(USERNAME)
 
-    # Preserve existing GitHub Actions yearly total if running locally without token
+    # Preserve existing GitHub Actions yearly wave if running locally without token
     wave_path = os.path.join(OUT_DIR, "activity-wave.svg")
     bar_path = os.path.join(OUT_DIR, "contribution-bar.svg")
     if TOKEN or not os.path.exists(wave_path):
         with open(wave_path, "w", encoding="utf-8") as f:
             f.write(generate_activity_wave_svg(days, total_year))
-        with open(bar_path, "w", encoding="utf-8") as f:
-            f.write(generate_contribution_bar_svg(days))
     else:
-        # Read yearly total from existing wave SVG so local run stays consistent with Actions
         try:
             with open(wave_path, "r", encoding="utf-8") as f:
                 txt = f.read()
@@ -361,6 +422,9 @@ def main():
                 total_year = int(txt.split("Yıllık: ")[1].split("<")[0].strip())
         except Exception:
             pass
+
+    with open(bar_path, "w", encoding="utf-8") as f:
+        f.write(generate_contribution_bar_svg(days))
 
     with open(os.path.join(OUT_DIR, "stats-card.svg"), "w", encoding="utf-8") as f:
         f.write(generate_stats_card_svg(summary, total_year))

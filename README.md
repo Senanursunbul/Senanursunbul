@@ -57,8 +57,8 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 
 ---
 
-### ✿ Katkı Grafiği Animasyonu
+### ✿ Sakura Katkı Bahçem
 
 <div align="center">
-  <img src="./assets/contribution-bar.svg" alt="Pastel Katkı Grafiği Animasyonu" />
+  <img src="./assets/contribution-bar.svg" alt="Sakura Katkı Bahçem" width="100%" />
 </div>
