@@ -62,7 +62,7 @@
   <text x="449" y="108" text-anchor="middle" class="lbl">Yıllık Katkı</text>
 
   <rect x="524" y="58" width="126" height="62" rx="16" fill="#2b2640" />
-  <text x="587" y="88" text-anchor="middle" class="val" fill="#a8e6cf">Jupyter</text>
+  <text x="587" y="88" text-anchor="middle" class="val" fill="#a8e6cf">Python</text>
   <text x="587" y="108" text-anchor="middle" class="lbl">Ana Dil</text>
 
   <rect x="662" y="58" width="126" height="62" rx="16" fill="#2b2640" />
@@ -70,7 +70,7 @@
   <text x="725" y="108" text-anchor="middle" class="lbl">Takipçi</text>
 
   <!-- Language Bar -->
-  <text x="248" y="140" class="lbl">Jupyter Notebook (100%)  •  C++ (0%)</text>
+  <text x="248" y="140" class="lbl">Python (100%)  •  C++ (0%)</text>
   <rect x="248" y="148" width="540" height="10" rx="5" fill="#191624" />
   <g clip-path="url(#barClip)">
     <rect x="248" y="148" width="540" height="10" fill="#f2b5d4" /><rect x="788" y="148" width="8" height="10" fill="#a8e6cf" />

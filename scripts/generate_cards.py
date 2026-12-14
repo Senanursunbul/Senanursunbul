@@ -92,6 +92,8 @@ def fetch_profile_summary(username: str):
         if r.get("fork") or r.get("name", "").lower() == username.lower():
             continue
         lang = r.get("language")
+        if lang == "Jupyter Notebook":
+            lang = "Python"
         size = max(r.get("size", 1), 1)
         if lang:
             lang_bytes[lang] = lang_bytes.get(lang, 0) + size
