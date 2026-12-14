@@ -46,7 +46,7 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 ### ❀ GitHub İstatistiklerim
 
 <div align="center">
-  <img src="./assets/stats-card.svg" alt="GitHub Özet Kartı" width="100%" />
+  <img src="./assets/stats-card.svg?v=2" alt="GitHub Özet Kartı" width="100%" />
 </div>
 
 <br />
@@ -60,5 +60,5 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 ### ✿ Sakura Katkı Bahçem
 
 <div align="center">
-  <img src="./assets/contribution-bar.svg" alt="Sakura Katkı Bahçem" width="100%" />
+  <img src="./assets/contribution-bar.svg?v=2" alt="Sakura Katkı Bahçem" width="100%" />
 </div>
