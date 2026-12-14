@@ -30,15 +30,7 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 ### ✦ Kullandığım Teknolojiler
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=py,cpp,java,pytorch,opencv,ros,sklearn,linux,docker,git,vscode&theme=dark" alt="Tech Stack" />
-  <br /><br />
-  <img src="https://img.shields.io/badge/YOLO-231f33?style=flat&logo=ultralytics&logoColor=f2b5d4" height="26" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/NumPy-231f33?style=flat&logo=numpy&logoColor=c7b8ea" height="26" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Pandas-231f33?style=flat&logo=pandas&logoColor=a8e6cf" height="26" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Jupyter-231f33?style=flat&logo=jupyter&logoColor=f7e3af" height="26" />
+  <img src="./assets/tech-stack.svg" alt="Kullandığım Teknolojiler" width="100%" />
 </div>
 
 ---
