@@ -31,7 +31,11 @@
     </picture>
   </a>
   &nbsp;
-  <img src="https://komarev.com/ghpvc/?username=Senanursunbul&label=Ziyaret&color=b57ba6&style=flat" alt="Profil Ziyareti" height="28" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://komarev.com/ghpvc/?username=Senanursunbul&label=Ziyaret&color=b57ba6&style=flat" />
+    <source media="(prefers-color-scheme: light)" srcset="https://komarev.com/ghpvc/?username=Senanursunbul&label=Ziyaret&color=d9a7c7&style=flat" />
+    <img src="https://komarev.com/ghpvc/?username=Senanursunbul&label=Ziyaret&color=b57ba6&style=flat" alt="Profil Ziyareti" height="28" />
+  </picture>
 </p>
 
 ---
@@ -59,9 +63,9 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-card.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-card-light.svg?v=3" />
-    <img src="./assets/stats-card.svg?v=3" alt="GitHub Özet Kartı" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-card.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-card-light.svg" />
+    <img src="./assets/stats-card.svg" alt="GitHub Özet Kartı" width="100%" />
   </picture>
 </div>
 
@@ -69,9 +73,9 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-wave.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-wave-light.svg?v=2" />
-    <img src="./assets/activity-wave.svg?v=2" alt="Katkı Aktivite Dalgası" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-wave.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-wave-light.svg" />
+    <img src="./assets/activity-wave.svg" alt="Katkı Aktivite Dalgası" width="100%" />
   </picture>
 </div>
 
@@ -81,8 +85,18 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-bar.svg?v=4" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-bar-light.svg?v=4" />
-    <img src="./assets/contribution-bar.svg?v=4" alt="Sakura Katkı Bahçem" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-bar.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contribution-bar-light.svg" />
+    <img src="./assets/contribution-bar.svg" alt="Sakura Katkı Bahçem" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+    <img src="./assets/footer.svg" alt="Ziyaretin için teşekkürler" width="100%" />
   </picture>
 </div>

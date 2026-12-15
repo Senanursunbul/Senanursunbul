@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 72" width="100%">
+  <defs>
+    <linearGradient id="fGradL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe6f2" />
+      <stop offset="50%" stop-color="#ede4fc" />
+      <stop offset="100%" stop-color="#d8f3ea" />
+    </linearGradient>
+    <clipPath id="fClipL">
+      <rect width="900" height="72" rx="22" ry="22" />
+    </clipPath>
+  </defs>
+  <style>
+    .ft { font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #4a3269; }
+    @keyframes tw { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.2); } }
+    .s1 { animation: tw 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .s2 { animation: tw 3.1s ease-in-out infinite; animation-delay: 1s; transform-box: fill-box; transform-origin: center; }
+  </style>
+  <g clip-path="url(#fClipL)">
+    <rect x="0.6" y="0.6" width="898.8" height="70.8" rx="22" ry="22" fill="url(#fGradL)" stroke="#e8dcf2" stroke-width="1.2" />
+    <text x="170" y="42" font-size="12" fill="#d9961e" class="s1">✦</text>
+    <text x="730" y="42" font-size="12" fill="#2c8a6c" class="s2">✦</text>
+    <text x="450" y="42" text-anchor="middle" class="ft">✿ Ziyaretin için teşekkürler ✿</text>
+  </g>
+</svg>
