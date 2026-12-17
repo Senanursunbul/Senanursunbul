@@ -67,7 +67,7 @@
   <text x="587" y="108" text-anchor="middle" class="lbl">Ana Dil</text>
 
   <rect x="662" y="58" width="126" height="62" rx="16" fill="#ffffff" stroke="#ece2f5" stroke-width="1" />
-  <text x="725" y="88" text-anchor="middle" class="val" fill="#9c6c11">3</text>
+  <text x="725" y="88" text-anchor="middle" class="val" fill="#9c6c11">4</text>
   <text x="725" y="108" text-anchor="middle" class="lbl">Takipçi</text>
 
   <!-- Language Bar -->
