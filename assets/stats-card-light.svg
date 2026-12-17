@@ -46,22 +46,50 @@
     <rect x="20" y="148" width="204" height="18" fill="#e8e4f5" />
     <!-- Snowy Pine Tree -->
     <rect x="48" y="138" width="5" height="12" fill="#6e5060" />
-    <polygon points="36,140 50.5,116 65,140" fill="#7db9b6" />
-    <polygon points="40,126 50.5,108 61,126" fill="#a8e6cf" />
-    <polygon points="44,116 50.5,106 57,116" fill="#ffffff" opacity="0.9" />
-    <!-- New Year Tree Star & Pastel Ornaments -->
-    <text x="50.5" y="105" text-anchor="middle" font-size="11" fill="#f7e3af" class="s1">★</text>
-    <circle cx="46" cy="121" r="2.1" fill="#f2b5d4" class="s2" />
-    <circle cx="55" cy="124" r="2.0" fill="#f7e3af" class="s1" />
-    <circle cx="43" cy="133" r="2.2" fill="#c7b8ea" class="s1" />
-    <circle cx="51" cy="131" r="2.1" fill="#f2b5d4" class="s2" />
-    <circle cx="58" cy="135" r="2.1" fill="#f7e3af" class="s1" />
-    <!-- Cute Snowman -->
-    <circle cx="80" cy="145" r="6" fill="#ffffff" />
-    <circle cx="80" cy="136" r="4.2" fill="#ffffff" />
-    <rect x="75" y="139" width="10" height="2.2" rx="1" fill="#f2b5d4" />
-    <circle cx="78.5" cy="135" r="0.8" fill="#231f33" />
-    <circle cx="81.5" cy="135" r="0.8" fill="#231f33" />
+    <polygon points="35,141 50.5,114 66,141" fill="#4f9d8f" />
+    <polygon points="39,126 50.5,107 62,126" fill="#6cc4b3" />
+    <polygon points="44,115 50.5,105 57,115" fill="#ffffff" opacity="0.92" />
+    <!-- New Year Tree Star & Bright Twinkling Lights -->
+    <circle cx="50.5" cy="101" r="6" fill="#ffd60a" opacity="0.28" class="s1" />
+    <text x="50.5" y="105" text-anchor="middle" font-size="12" fill="#ffd60a" class="s1">★</text>
+    <circle cx="46" cy="119" r="3.6" fill="#ff4d6d" opacity="0.32" class="s2" />
+    <circle cx="46" cy="119" r="2.2" fill="#ff4d6d" class="s2" />
+    <circle cx="55" cy="122" r="3.6" fill="#ffd60a" opacity="0.32" class="s1" />
+    <circle cx="55" cy="122" r="2.2" fill="#ffd60a" class="s1" />
+    <circle cx="42" cy="131" r="3.6" fill="#00f5d4" opacity="0.32" class="s1" />
+    <circle cx="42" cy="131" r="2.2" fill="#00f5d4" class="s1" />
+    <circle cx="50.5" cy="129" r="3.6" fill="#ff66c4" opacity="0.32" class="s2" />
+    <circle cx="50.5" cy="129" r="2.2" fill="#ff66c4" class="s2" />
+    <circle cx="58.5" cy="133" r="3.6" fill="#ffd60a" opacity="0.32" class="s1" />
+    <circle cx="58.5" cy="133" r="2.2" fill="#ffd60a" class="s1" />
+    <circle cx="46.5" cy="137" r="3.6" fill="#ff4d6d" opacity="0.32" class="s2" />
+    <circle cx="46.5" cy="137" r="2.2" fill="#ff4d6d" class="s2" />
+    <circle cx="54.5" cy="137" r="3.6" fill="#00f5d4" opacity="0.32" class="s1" />
+    <circle cx="54.5" cy="137" r="2.2" fill="#00f5d4" class="s1" />
+    <!-- Cute Detailed Snowman -->
+    <!-- Twig Arms -->
+    <line x1="78" y1="143" x2="70" y2="138" stroke="#6d4c41" stroke-width="1.3" stroke-linecap="round" />
+    <line x1="72.5" y1="139.5" x2="71" y2="136.5" stroke="#6d4c41" stroke-width="1" stroke-linecap="round" />
+    <line x1="88" y1="143" x2="96" y2="138" stroke="#6d4c41" stroke-width="1.3" stroke-linecap="round" />
+    <line x1="93.5" y1="139.5" x2="95" y2="136.5" stroke="#6d4c41" stroke-width="1" stroke-linecap="round" />
+    <!-- Body & Head -->
+    <circle cx="83" cy="145" r="6.2" fill="#ffffff" />
+    <circle cx="83" cy="135.5" r="4.5" fill="#ffffff" />
+    <!-- Scarf -->
+    <rect x="78" y="138.8" width="10" height="2.3" rx="1" fill="#ff4d6d" />
+    <rect x="85.5" y="140.5" width="2.2" height="4.5" rx="0.8" fill="#ff4d6d" />
+    <!-- Top Hat -->
+    <rect x="77.8" y="130.6" width="10.4" height="1.6" rx="0.8" fill="#2b2442" />
+    <rect x="79.5" y="125.8" width="7" height="5" rx="1" fill="#2b2442" />
+    <rect x="79.5" y="129.2" width="7" height="1.3" fill="#ff4d6d" />
+    <!-- Eyes, Carrot Nose & Smile -->
+    <circle cx="81.3" cy="134.5" r="0.85" fill="#231f33" />
+    <circle cx="84.7" cy="134.5" r="0.85" fill="#231f33" />
+    <polygon points="83,135.4 87.2,136.2 83,136.9" fill="#ff7b00" />
+    <circle cx="81.2" cy="137.4" r="0.55" fill="#231f33" />
+    <circle cx="82.4" cy="138.0" r="0.55" fill="#231f33" />
+    <circle cx="83.6" cy="138.0" r="0.55" fill="#231f33" />
+    <circle cx="84.8" cy="137.4" r="0.55" fill="#231f33" />
     <rect x="114" y="140" width="100" height="18" rx="9" fill="#ffffff" opacity="0.88" />
     <text x="164" y="153" text-anchor="middle" class="tag">Mt. Fuji • Yılbaşı ❄</text>
   </g>
