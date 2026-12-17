@@ -63,9 +63,9 @@ Konya Teknik Üniversitesi **Yapay Zeka ve Makine Öğrenmesi** 3. sınıf öğr
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-card.svg?v=6" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-card-light.svg?v=6" />
-    <img src="./assets/stats-card.svg?v=6" alt="GitHub Özet Kartı" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-card.svg?v=7" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-card-light.svg?v=7" />
+    <img src="./assets/stats-card.svg?v=7" alt="GitHub Özet Kartı" width="100%" />
   </picture>
 </div>
 
