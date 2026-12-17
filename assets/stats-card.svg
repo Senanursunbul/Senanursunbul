@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 185" width="100%">
   <defs>
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2b2442" />
-      <stop offset="52%" stop-color="#4c3b6e" />
-      <stop offset="100%" stop-color="#b57ba6" />
+      <stop offset="0%" stop-color="#1e2240" />
+      <stop offset="52%" stop-color="#3c3a6e" />
+      <stop offset="100%" stop-color="#8b8fc9" />
     </linearGradient>
     <clipPath id="sceneClip">
       <rect x="20" y="20" width="204" height="145" rx="18" ry="18" />
@@ -20,32 +20,50 @@
     .tag { font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: #f7e3af; }
     @keyframes tw { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
     @keyframes fall { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.9; } 85% { opacity: 0.85; } 100% { transform: translate(22px, 85px); opacity: 0; } }
-    .s1 { animation: tw 2.6s ease-in-out infinite; }
-    .s2 { animation: tw 3.1s ease-in-out infinite; animation-delay: 0.9s; }
+    @keyframes snowFall { 0% { transform: translate(0, -8px); opacity: 0; } 18% { opacity: 0.95; } 85% { opacity: 0.9; } 100% { transform: translate(14px, 115px); opacity: 0; } }
+    .s1 { animation: tw 2.4s ease-in-out infinite; }
+    .s2 { animation: tw 3.0s ease-in-out infinite; animation-delay: 0.8s; }
     .fl { animation: fall 5.5s linear infinite; }
+    .sn1 { animation: snowFall 4.8s linear infinite; }
+    .sn2 { animation: snowFall 6.2s linear infinite; animation-delay: 1.5s; }
+    .sn3 { animation: snowFall 5.4s linear infinite; animation-delay: 2.9s; }
   </style>
 
   <rect width="820" height="185" rx="24" ry="24" fill="#231f33" />
 
-  <!-- Cute Mt. Fuji Sakura Scene -->
+  <!-- Seasonal Mt. Fuji Scene -->
   <g clip-path="url(#sceneClip)">
     <rect x="20" y="20" width="204" height="145" fill="url(#skyGrad)" />
-    <circle cx="172" cy="48" r="14" fill="#f7e3af" opacity="0.92" />
-    <circle cx="172" cy="48" r="22" fill="#f7e3af" opacity="0.18" />
-    <text x="42" y="46" font-size="12" fill="#f7e3af" class="s1">✦</text>
-    <text x="194" y="64" font-size="11" fill="#f2b5d4" class="s2">★</text>
-    <text x="86" y="34" font-size="12" fill="#f2b5d4" class="fl">✿</text>
+    <circle cx="174" cy="46" r="13" fill="#f7e3af" opacity="0.92" />
+    <circle cx="174" cy="46" r="21" fill="#f7e3af" opacity="0.18" />
+    <text x="46" y="32" font-size="11" fill="#ffffff" class="sn1">❄</text>
+    <circle cx="104" cy="28" r="2.2" fill="#e0f2fe" class="sn2" />
+    <text x="148" y="30" font-size="9.5" fill="#e0f2fe" class="sn3">❄</text>
+    <circle cx="192" cy="34" r="2" fill="#ffffff" class="sn1" style="animation-delay:2.1s" />
     <polygon points="20,165 88,92 158,165" fill="#191624" opacity="0.65" />
-    <polygon points="94,165 164,102 224,165" fill="#191624" opacity="0.88" />
-    
-    <rect x="20" y="148" width="204" height="18" fill="#191624" />
-    <!-- Mini Sakura Tree -->
-    <rect x="52" y="128" width="6" height="22" fill="#5c4352" />
-    <circle cx="55" cy="120" r="13" fill="#f2b5d4" opacity="0.94" />
-    <circle cx="44" cy="126" r="8" fill="#c7b8ea" opacity="0.9" />
-    <circle cx="66" cy="126" r="8" fill="#f2b5d4" opacity="0.9" />
-    <rect x="118" y="140" width="96" height="18" rx="9" fill="#191624" opacity="0.72" />
-    <text x="166" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sakura</text>
+    <polygon points="94,165 164,98 224,165" fill="#191624" opacity="0.88" />
+    <polygon points="144,119 164,98 183,119 173,115 164,121 154,115" fill="#ffffff" opacity="0.94" />
+    <rect x="20" y="148" width="204" height="18" fill="#231f38" />
+    <!-- Snowy Pine Tree -->
+    <rect x="48" y="138" width="5" height="12" fill="#5c4352" />
+    <polygon points="36,140 50.5,116 65,140" fill="#7db9b6" />
+    <polygon points="40,126 50.5,108 61,126" fill="#a8e6cf" />
+    <polygon points="44,116 50.5,106 57,116" fill="#ffffff" opacity="0.9" />
+    <!-- New Year Tree Star & Pastel Ornaments -->
+    <text x="50.5" y="105" text-anchor="middle" font-size="11" fill="#f7e3af" class="s1">★</text>
+    <circle cx="46" cy="121" r="2.1" fill="#f2b5d4" class="s2" />
+    <circle cx="55" cy="124" r="2.0" fill="#f7e3af" class="s1" />
+    <circle cx="43" cy="133" r="2.2" fill="#c7b8ea" class="s1" />
+    <circle cx="51" cy="131" r="2.1" fill="#f2b5d4" class="s2" />
+    <circle cx="58" cy="135" r="2.1" fill="#f7e3af" class="s1" />
+    <!-- Cute Snowman -->
+    <circle cx="80" cy="145" r="6" fill="#ffffff" />
+    <circle cx="80" cy="136" r="4.2" fill="#ffffff" />
+    <rect x="75" y="139" width="10" height="2.2" rx="1" fill="#f2b5d4" />
+    <circle cx="78.5" cy="135" r="0.8" fill="#231f33" />
+    <circle cx="81.5" cy="135" r="0.8" fill="#231f33" />
+    <rect x="114" y="140" width="100" height="18" rx="9" fill="#191624" opacity="0.72" />
+    <text x="164" y="153" text-anchor="middle" class="tag">Mt. Fuji • Yılbaşı ❄</text>
   </g>
 
   <!-- Header -->

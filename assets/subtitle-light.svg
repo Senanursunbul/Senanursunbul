@@ -19,7 +19,7 @@
     .l3 { animation: slideCycle 10.5s ease-in-out infinite; animation-delay: 7s; }
   </style>
 
-  <text x="410" y="30" text-anchor="middle" class="line l1">Konya Teknik Üniversitesi • Yapay Zeka ve Makine Öğrenmesi</text>
+  <text x="410" y="30" text-anchor="middle" class="line l1">Konya Teknik Üniversitesi • Yapay Zeka ve Makine Öğrenmesi 3. Sınıf</text>
   <text x="410" y="30" text-anchor="middle" class="line l2">RACLAB Impetus (Robotaksi) • Mergen AI</text>
   <text x="410" y="30" text-anchor="middle" class="line l3">Computer Vision • Deep Learning • Autonomous Systems</text>
 </svg>

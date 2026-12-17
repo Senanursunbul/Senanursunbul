@@ -317,6 +317,128 @@ def generate_activity_wave_svg(days, total_year, theme="dark"):
 """
 
 
+def _build_seasonal_scene(t: dict, theme: str, today: datetime.date):
+    m, d = today.month, today.day
+    is_dark = theme == "dark"
+    is_new_year = (m == 12 and d >= 10) or (m == 1 and d <= 7)
+
+    if m in (12, 1, 2):
+        sky = (
+            ("#1e2240", "#3c3a6e", "#8b8fc9")
+            if is_dark
+            else ("#e3f0ff", "#ebe4fc", "#fce8f4")
+        )
+        ground = "#231f38" if is_dark else "#e8e4f5"
+        ornaments = ""
+        if is_new_year:
+            ornaments = """
+    <!-- New Year Tree Star & Pastel Ornaments -->
+    <text x="50.5" y="105" text-anchor="middle" font-size="11" fill="#f7e3af" class="s1">★</text>
+    <circle cx="46" cy="121" r="2.1" fill="#f2b5d4" class="s2" />
+    <circle cx="55" cy="124" r="2.0" fill="#f7e3af" class="s1" />
+    <circle cx="43" cy="133" r="2.2" fill="#c7b8ea" class="s1" />
+    <circle cx="51" cy="131" r="2.1" fill="#f2b5d4" class="s2" />
+    <circle cx="58" cy="135" r="2.1" fill="#f7e3af" class="s1" />"""
+
+        tag_label = "Mt. Fuji • Yılbaşı ❄" if is_new_year else "Mt. Fuji • Kış ❄"
+        tag_x, tag_w = (114, 100) if is_new_year else (122, 92)
+        scene = f"""
+    <circle cx="174" cy="46" r="13" fill="{t["sun"]}" opacity="0.92" />
+    <circle cx="174" cy="46" r="21" fill="{t["sun"]}" opacity="{t["sun_halo_op"]}" />
+    <text x="46" y="32" font-size="11" fill="#ffffff" class="sn1">❄</text>
+    <circle cx="104" cy="28" r="2.2" fill="#e0f2fe" class="sn2" />
+    <text x="148" y="30" font-size="9.5" fill="#e0f2fe" class="sn3">❄</text>
+    <circle cx="192" cy="34" r="2" fill="#ffffff" class="sn1" style="animation-delay:2.1s" />
+    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
+    <polygon points="94,165 164,98 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
+    <polygon points="144,119 164,98 183,119 173,115 164,121 154,115" fill="#ffffff" opacity="0.94" />
+    <rect x="20" y="148" width="204" height="18" fill="{ground}" />
+    <!-- Snowy Pine Tree -->
+    <rect x="48" y="138" width="5" height="12" fill="{t["trunk"]}" />
+    <polygon points="36,140 50.5,116 65,140" fill="#7db9b6" />
+    <polygon points="40,126 50.5,108 61,126" fill="#a8e6cf" />
+    <polygon points="44,116 50.5,106 57,116" fill="#ffffff" opacity="0.9" />{ornaments}
+    <!-- Cute Snowman -->
+    <circle cx="80" cy="145" r="6" fill="#ffffff" />
+    <circle cx="80" cy="136" r="4.2" fill="#ffffff" />
+    <rect x="75" y="139" width="10" height="2.2" rx="1" fill="#f2b5d4" />
+    <circle cx="78.5" cy="135" r="0.8" fill="#231f33" />
+    <circle cx="81.5" cy="135" r="0.8" fill="#231f33" />
+    <rect x="{tag_x}" y="140" width="{tag_w}" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
+    <text x="{tag_x + tag_w // 2}" y="153" text-anchor="middle" class="tag">{tag_label}</text>"""
+        return sky, scene
+
+    if m in (6, 7, 8):
+        sky = (
+            ("#1b2642", "#3a4c7a", "#6fa8a6")
+            if is_dark
+            else ("#d8f3ea", "#e3ecff", "#fff4d6")
+        )
+        lake = "#1f364d" if is_dark else "#a8d8ea"
+        scene = f"""
+    <circle cx="172" cy="46" r="14" fill="{t["sun"]}" opacity="0.95" />
+    <circle cx="172" cy="46" r="22" fill="{t["sun"]}" opacity="{t["sun_halo_op"]}" />
+    <circle cx="52" cy="54" r="2.5" fill="#f7e3af" class="s1" />
+    <circle cx="98" cy="44" r="2.5" fill="#a8e6cf" class="s2" />
+    <circle cx="128" cy="66" r="2.2" fill="#f2b5d4" class="s1" />
+    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
+    <polygon points="94,165 164,102 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
+    <rect x="20" y="148" width="204" height="18" fill="{lake}" />
+    <rect x="52" y="128" width="6" height="22" fill="{t["trunk"]}" />
+    <circle cx="55" cy="120" r="13" fill="#a8e6cf" />
+    <circle cx="44" cy="126" r="8" fill="#7db9b6" />
+    <circle cx="66" cy="126" r="8" fill="#a8e6cf" />
+    <rect x="122" y="140" width="92" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
+    <text x="168" y="153" text-anchor="middle" class="tag">Mt. Fuji • Yaz ✦</text>"""
+        return sky, scene
+
+    if m in (9, 10, 11):
+        sky = (
+            ("#2e1f3d", "#6b3e5e", "#d48a7e")
+            if is_dark
+            else ("#ffe8dc", "#f7e3ec", "#f6ecc8")
+        )
+        scene = f"""
+    <circle cx="172" cy="48" r="14" fill="#f7c59f" opacity="0.92" />
+    <text x="86" y="34" font-size="11" fill="#f7b299" class="fl">🍁</text>
+    <text x="132" y="42" font-size="10" fill="#f7e3af" class="s1">✦</text>
+    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
+    <polygon points="94,165 164,102 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
+    <rect x="20" y="148" width="204" height="18" fill="{t["mtn_ground"]}" />
+    <rect x="52" y="128" width="6" height="22" fill="{t["trunk"]}" />
+    <circle cx="55" cy="120" r="13" fill="#f5a991" />
+    <circle cx="44" cy="126" r="8" fill="#f7e3af" />
+    <circle cx="66" cy="126" r="8" fill="#f2b5d4" />
+    <rect x="114" y="140" width="100" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
+    <text x="164" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sonbahar</text>"""
+        return sky, scene
+
+    # Spring (default Sakura)
+    sky = (t["sky1"], t["sky2"], t["sky3"])
+    snow_svg = (
+        f'<polygon points="150,115 164,102 177,115 170,112 164,116 157,112" fill="{t["snow_cap"]}" opacity="0.88" />'
+        if t["snow_cap"]
+        else ""
+    )
+    scene = f"""
+    <circle cx="172" cy="48" r="14" fill="{t["sun"]}" opacity="0.92" />
+    <circle cx="172" cy="48" r="22" fill="{t["sun"]}" opacity="{t["sun_halo_op"]}" />
+    <text x="42" y="46" font-size="12" fill="{t["star1"]}" class="s1">✦</text>
+    <text x="194" y="64" font-size="11" fill="{t["star2"]}" class="s2">★</text>
+    <text x="86" y="34" font-size="12" fill="{t["star2"]}" class="fl">✿</text>
+    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
+    <polygon points="94,165 164,102 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
+    {snow_svg}
+    <rect x="20" y="148" width="204" height="18" fill="{t["mtn_ground"]}" />
+    <rect x="52" y="128" width="6" height="22" fill="{t["trunk"]}" />
+    <circle cx="55" cy="120" r="13" fill="{t["tree1"]}" opacity="0.94" />
+    <circle cx="44" cy="126" r="8" fill="{t["tree2"]}" opacity="0.9" />
+    <circle cx="66" cy="126" r="8" fill="{t["tree1"]}" opacity="0.9" />
+    <rect x="118" y="140" width="96" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
+    <text x="166" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sakura</text>"""
+    return sky, scene
+
+
 def generate_stats_card_svg(summary, total_year, theme="dark"):
     t = THEMES[theme]
     width, height = 820, 185
@@ -343,18 +465,14 @@ def generate_stats_card_svg(summary, total_year, theme="dark"):
     card_border = f' stroke="{t["card_stroke"]}" stroke-width="1.2"' if t["card_stroke"] else ""
     rect_xy = 'x="0.6" y="0.6" width="818.8" height="183.8"' if t["card_stroke"] else f'width="{width}" height="{height}"'
     tile_border = f' stroke="{t["tile_stroke"]}" stroke-width="1"' if t["tile_stroke"] else ""
-    snow_svg = (
-        f'<polygon points="150,115 164,102 177,115 170,112 164,116 157,112" fill="{t["snow_cap"]}" opacity="0.88" />'
-        if t["snow_cap"]
-        else ""
-    )
+    (sky1, sky2, sky3), scene_svg = _build_seasonal_scene(t, theme, datetime.date.today())
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%">
   <defs>
     <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{t["sky1"]}" />
-      <stop offset="52%" stop-color="{t["sky2"]}" />
-      <stop offset="100%" stop-color="{t["sky3"]}" />
+      <stop offset="0%" stop-color="{sky1}" />
+      <stop offset="52%" stop-color="{sky2}" />
+      <stop offset="100%" stop-color="{sky3}" />
     </linearGradient>
     <clipPath id="sceneClip">
       <rect x="20" y="20" width="204" height="145" rx="18" ry="18" />
@@ -371,32 +489,20 @@ def generate_stats_card_svg(summary, total_year, theme="dark"):
     .tag {{ font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 600; fill: {t["tag_text"]}; }}
     @keyframes tw {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
     @keyframes fall {{ 0% {{ transform: translate(0, 0); opacity: 0; }} 20% {{ opacity: 0.9; }} 85% {{ opacity: 0.85; }} 100% {{ transform: translate(22px, 85px); opacity: 0; }} }}
-    .s1 {{ animation: tw 2.6s ease-in-out infinite; }}
-    .s2 {{ animation: tw 3.1s ease-in-out infinite; animation-delay: 0.9s; }}
+    @keyframes snowFall {{ 0% {{ transform: translate(0, -8px); opacity: 0; }} 18% {{ opacity: 0.95; }} 85% {{ opacity: 0.9; }} 100% {{ transform: translate(14px, 115px); opacity: 0; }} }}
+    .s1 {{ animation: tw 2.4s ease-in-out infinite; }}
+    .s2 {{ animation: tw 3.0s ease-in-out infinite; animation-delay: 0.8s; }}
     .fl {{ animation: fall 5.5s linear infinite; }}
+    .sn1 {{ animation: snowFall 4.8s linear infinite; }}
+    .sn2 {{ animation: snowFall 6.2s linear infinite; animation-delay: 1.5s; }}
+    .sn3 {{ animation: snowFall 5.4s linear infinite; animation-delay: 2.9s; }}
   </style>
 
   <rect {rect_xy} rx="24" ry="24" fill="{t["card_bg"]}"{card_border} />
 
-  <!-- Cute Mt. Fuji Sakura Scene -->
+  <!-- Seasonal Mt. Fuji Scene -->
   <g clip-path="url(#sceneClip)">
-    <rect x="20" y="20" width="204" height="145" fill="url(#skyGrad)" />
-    <circle cx="172" cy="48" r="14" fill="{t["sun"]}" opacity="0.92" />
-    <circle cx="172" cy="48" r="22" fill="{t["sun"]}" opacity="{t["sun_halo_op"]}" />
-    <text x="42" y="46" font-size="12" fill="{t["star1"]}" class="s1">✦</text>
-    <text x="194" y="64" font-size="11" fill="{t["star2"]}" class="s2">★</text>
-    <text x="86" y="34" font-size="12" fill="{t["star2"]}" class="fl">✿</text>
-    <polygon points="20,165 88,92 158,165" fill="{t["mtn1"]}" opacity="{t["mtn1_op"]}" />
-    <polygon points="94,165 164,102 224,165" fill="{t["mtn2"]}" opacity="{t["mtn2_op"]}" />
-    {snow_svg}
-    <rect x="20" y="148" width="204" height="18" fill="{t["mtn_ground"]}" />
-    <!-- Mini Sakura Tree -->
-    <rect x="52" y="128" width="6" height="22" fill="{t["trunk"]}" />
-    <circle cx="55" cy="120" r="13" fill="{t["tree1"]}" opacity="0.94" />
-    <circle cx="44" cy="126" r="8" fill="{t["tree2"]}" opacity="0.9" />
-    <circle cx="66" cy="126" r="8" fill="{t["tree1"]}" opacity="0.9" />
-    <rect x="118" y="140" width="96" height="18" rx="9" fill="{t["tag_bg"]}" opacity="{t["tag_bg_op"]}" />
-    <text x="166" y="153" text-anchor="middle" class="tag">Mt. Fuji • Sakura</text>
+    <rect x="20" y="20" width="204" height="145" fill="url(#skyGrad)" />{scene_svg}
   </g>
 
   <!-- Header -->
