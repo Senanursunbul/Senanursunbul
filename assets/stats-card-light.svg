@@ -129,11 +129,11 @@
 
   <!-- 4 Stat Tiles -->
   <rect x="248" y="58" width="126" height="62" rx="16" fill="#ffffff" stroke="#ece2f5" stroke-width="1" />
-  <text x="311" y="88" text-anchor="middle" class="val" fill="#a83870">5</text>
+  <text x="311" y="88" text-anchor="middle" class="val" fill="#a83870">6</text>
   <text x="311" y="108" text-anchor="middle" class="lbl">Public Repo</text>
 
   <rect x="386" y="58" width="126" height="62" rx="16" fill="#ffffff" stroke="#ece2f5" stroke-width="1" />
-  <text x="449" y="88" text-anchor="middle" class="val" fill="#5d3b9c">115</text>
+  <text x="449" y="88" text-anchor="middle" class="val" fill="#5d3b9c">118</text>
   <text x="449" y="108" text-anchor="middle" class="lbl">Yıllık Katkı</text>
 
   <rect x="524" y="58" width="126" height="62" rx="16" fill="#ffffff" stroke="#ece2f5" stroke-width="1" />
